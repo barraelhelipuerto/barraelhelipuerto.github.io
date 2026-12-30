@@ -12,7 +12,7 @@ const PRODUCTOS = [
   // ---------- Combos ----------
   { id: "combo-branca", nombre: "Branca + 1 Coca", descripcion: "", precio: 55000, categoria: "Combos", imagen: "combo-branca.webp" },
   { id: "combo-sky-jugo", nombre: "Skyy + 1 jugo", descripcion: "", precio: 40000, categoria: "Combos", imagen: "combo-sky-jugo.webp" },
-  { id: "combo-sky-speed", nombre: "Skyy + 5 Speed", descripcion: "", precio: 50000, categoria: "Combos", imagen: "combo-sky-speed.webp" },
+  { id: "combo-sky-speed", nombre: "Skyy + 5 Speed", descripcion: "", precio: 55000, categoria: "Combos", imagen: "combo-sky-speed.webp" },
   { id: "combo-gin", nombre: "Gin + tónica", descripcion: "", precio: 40000, categoria: "Combos", imagen: "combo-gin.webp" },
   { id: "combo-absolut", nombre: "Absolut + 5 Speed", descripcion: "", precio: 70000, categoria: "Combos", imagen: "combo-absolut.webp" },
   { id: "combo-jagger", nombre: "Jäger + 5 Red Bull", descripcion: "", precio: 75000, categoria: "Combos", imagen: "combo-jagger.webp" },
