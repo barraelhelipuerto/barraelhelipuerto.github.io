@@ -1,116 +1,126 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-AR">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Barra El Helipuerto | Carta de tragos</title>
-  <meta name="description" content="Carta de tragos de Barra El Helipuerto. Precios en pesos argentinos. Pedí por WhatsApp.">
-  <link rel="stylesheet" href="style.css">
+  <meta name="description" content="Carta de Barra El Helipuerto con precios en pesos argentinos. Armá tu pedido y mandalo por WhatsApp.">
+  <meta name="theme-color" content="#0b0d12">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Barra El Helipuerto">
+  <meta property="og:description" content="Mirá la carta y pedí por WhatsApp.">
+  <meta property="og:image" content="https://barraelhelipuerto.github.io/imagenes/compartir.jpg">
+  <meta property="og:url" content="https://barraelhelipuerto.github.io/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0d12'/%3E%3Ccircle cx='32' cy='32' r='23' fill='none' stroke='%23ffb52e' stroke-width='5'/%3E%3Cpath d='M24 20v24M40 20v24M24 32h16' stroke='%23eef1f5' stroke-width='6'/%3E%3C/svg%3E">
+  <link rel="preload" as="image" href="imagenes/pista.webp" fetchpriority="high">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira:wdth,wght@75..125,400..800&display=swap">
+  <link rel="stylesheet" href="carta.css?v=20261230">
+  <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
+  <a class="saltar" href="#carta">Ir a la carta</a>
 
   <!-- Antes de ver la carta: validar edad -->
-  <div id="modal-edad" class="modal">
-    <div class="modal-contenido">
-      <h2>¿Sos mayor de 18 años?</h2>
-      <p>Esta web contiene bebidas alcohólicas.</p>
-      <div class="btn-grupo">
-        <button id="btn-si" class="btn btn-si">Sí, soy mayor de 18</button>
-        <button id="btn-no" class="btn btn-no">No, soy menor de 18</button>
+  <div id="edad" class="edad" role="dialog" aria-modal="true" aria-labelledby="edad-titulo">
+    <div class="edad-caja" id="edad-pregunta">
+      <h2 id="edad-titulo">¿Tenés 18 años o más?</h2>
+      <p>En esta carta hay bebidas alcohólicas.</p>
+      <div class="edad-botones">
+        <button type="button" id="edad-si" class="boton">Sí, entrar</button>
+        <button type="button" id="edad-no" class="boton boton-linea">No</button>
       </div>
+    </div>
+    <div class="edad-caja" id="edad-rechazo" hidden>
+      <h2>No podés entrar</h2>
+      <p>La carta es solo para mayores de 18 años.</p>
+      <button type="button" id="edad-volver" class="boton boton-linea">Volver</button>
     </div>
   </div>
 
-  <main>
-
-    <!-- Portada: el logo baja desde arriba y aterriza suavemente -->
-    <section id="hero" class="hero">
-      <div class="logo-entrada">
-        <!-- Usá el archivo real Logo_PNG_Barra_Helipuerto.png (no se redibuja) -->
-        <img src="Logo_PNG_Barra_Helipuerto.png" alt="Barra El Helipuerto" class="logo" id="logo"
-             onerror="this.style.display='none'; document.getElementById('logo-fallback').style.display='flex';">
-        <!-- Dibujo genérico para que se vea la animación aunque falte la imagen -->
-        <div id="logo-fallback" class="logo-fallback" style="display:none">
-          <div class="vaso-generico" style="width:72px;height:108px;border-width:9px;margin-bottom:12px"></div>
-          <div style="color:#cbd5e0; font-weight:900; letter-spacing:3px; text-transform:uppercase; font-size:1.15rem; text-align:center">Barra El Helipuerto</div>
-        </div>
+  <div id="pagina">
+    <header class="portada" id="inicio">
+      <div class="aterrizaje" id="aterrizaje">
+        <span class="luz-pista" aria-hidden="true"></span>
+        <img class="pista" src="imagenes/pista.webp" width="1100" height="582" alt="Barra El Helipuerto">
+        <img class="helicoptero" src="imagenes/helicoptero.webp" width="1100" height="582" alt="">
       </div>
-      <h1 class="titulo">Barra El Helipuerto</h1>
-      <p class="subtitulo">Carta de tragos · Precios en pesos argentinos</p>
-    </section>
+      <h1>Aterrizá en la barra.</h1>
+      <p class="bajada">Elegí de la carta, mandá el pedido por WhatsApp y pagá por transferencia o en la barra.</p>
+      <a class="boton" href="#carta">Ver la carta</a>
+    </header>
 
-    <!-- Carta: tragos por categorías con foto, nombre, descripción y precio -->
-    <section id="carta" class="carta">
-      <h2 class="seccion-titulo">Nuestra Carta</h2>
-      <div id="lista-productos" class="grid"></div>
-    </section>
+    <nav class="categorias" id="categorias" aria-label="Categorías de la carta"></nav>
 
-  </main>
+    <main id="carta">
+      <noscript><p class="sin-js">Para ver la carta activá JavaScript, o escribinos por <a href="https://wa.me/5493446568421">WhatsApp</a>.</p></noscript>
+    </main>
 
-  <!-- Botón flotante del carrito -->
-  <button id="btn-carrito" class="btn-carrito" aria-label="Ver carrito">
-    Carrito <span id="contador-carrito">0</span>
-  </button>
+    <footer class="pie">
+      <p class="pie-nombre">Barra El Helipuerto</p>
+      <p>Precios en pesos argentinos. Beber con moderación. Prohibida su venta a menores de 18 años.</p>
+      <a href="#inicio">Volver arriba</a>
+    </footer>
 
-  <!-- Cajón del carrito (derivable desde la derecha en móvil) -->
-  <div id="overlay" class="overlay"></div>
-  <div id="drawer-carrito" class="drawer">
-    <div class="drawer-header">
-      <h3>Tu pedido</h3>
-      <button id="cerrar-carrito" class="cerrar" aria-label="Cerrar carrito">×</button>
-    </div>
-    <div id="items-carrito" class="items"></div>
-    <div class="drawer-total">
-      <span>Total</span>
-      <span id="total-carrito">$0</span>
-    </div>
-    <button id="btn-checkout" class="btn-checkout">Confirmar pedido</button>
+    <button type="button" id="ver-pedido" class="ver-pedido" hidden>
+      <span>Ver pedido <span class="cantidad" id="barra-cantidad">0</span></span>
+      <span id="barra-total">$0</span>
+    </button>
   </div>
 
-  <!-- Modal: confirmar pedido y abrir WhatsApp -->
-  <div id="modal-checkout" class="modal oculto" style="display:none">
-    <div class="modal-contenido">
-      <h2>Confirmar pedido</h2>
-      <form id="form-checkout">
-        <div class="form-row">
-          <label for="input-nombre">Nombre</label>
-          <input type="text" id="input-nombre" placeholder="Tu nombre" required>
-        </div>
-        <div class="form-row">
-          <label for="input-telefono">Teléfono</label>
-          <input type="tel" id="input-telefono" placeholder="Teléfono" required>
-        </div>
-        <div class="form-row">
-          <label for="input-mesa">Mesa o forma de retiro</label>
+  <!-- Pedido: lista, datos y envío -->
+  <dialog id="pedido" class="pedido" aria-labelledby="pedido-titulo">
+    <div class="pedido-cabeza">
+      <h2 id="pedido-titulo">Tu pedido</h2>
+      <button type="button" id="pedido-cerrar" class="cerrar" aria-label="Cerrar el pedido">×</button>
+    </div>
+
+    <div class="paso" id="paso-lista">
+      <ul class="renglones" id="renglones"></ul>
+      <div class="pedido-pie">
+        <p class="total"><span>Total</span> <span id="pedido-total">$0</span></p>
+        <button type="button" id="ir-a-datos" class="boton boton-ancho">Continuar</button>
+      </div>
+    </div>
+
+    <form class="paso" id="paso-datos" hidden>
+      <div class="campos">
+        <label>Nombre <input type="text" id="input-nombre" autocomplete="name" required></label>
+        <label>Teléfono <input type="tel" id="input-telefono" autocomplete="tel" required></label>
+        <label>Mesa o forma de retiro
           <select id="input-mesa" required>
-            <option value="">Seleccioná&hellip;</option>
-            <option value="Mesa 1">Mesa 1</option>
-            <option value="Mesa 2">Mesa 2</option>
-            <option value="Mesa 3">Mesa 3</option>
-            <option value="Retiro en la barra">Retiro en la barra</option>
-            <option value="Delivery">Delivery</option>
+            <option value="">Elegí una opción</option>
+            <option>Mesa 1</option>
+            <option>Mesa 2</option>
+            <option>Mesa 3</option>
+            <option>Retiro en la barra</option>
+            <option>Delivery</option>
           </select>
-        </div>
-        <p class="aviso">
-          Al presionar "Enviar" se abrirá WhatsApp con el pedido y tus datos ya escritos.
-          El pedido se envía al apretar "Enviar" en WhatsApp. Se paga por transferencia al alias
-          <strong id="alias-pago"></strong> o en la barra.
-        </p>
-        <button type="submit" class="btn-enviar">Enviar por WhatsApp</button>
-        <button type="button" id="cerrar-checkout" class="btn-cancelar">Cancelar</button>
-      </form>
+        </label>
+        <p class="aviso">Se abre WhatsApp con el pedido ya escrito. Nos llega cuando tocás enviar en el chat. Pagás por transferencia al alias <strong id="alias-pago"></strong> o en la barra.</p>
+      </div>
+      <div class="pedido-pie">
+        <button type="submit" class="boton boton-ancho">Enviar por WhatsApp</button>
+        <button type="button" id="volver-a-lista" class="boton boton-linea boton-ancho">Volver al pedido</button>
+      </div>
+    </form>
 
-      <!-- Se muestra después de abrir WhatsApp, por si el chat no se abrió -->
-      <div id="paso-whatsapp" style="display:none">
+    <div class="paso" id="paso-enviado" hidden>
+      <div class="campos">
         <p>Te abrimos WhatsApp en otra pestaña. Tocá enviar en el chat para que recibamos tu pedido.</p>
-        <a id="reabrir-whatsapp" class="btn-enviar" target="_blank" rel="noopener">¿No se abrió el chat? Abrir de nuevo</a>
-        <button type="button" id="pedido-enviado" class="btn-cancelar">Ya envié el mensaje</button>
+      </div>
+      <div class="pedido-pie">
+        <a id="reabrir-whatsapp" class="boton boton-ancho" target="_blank" rel="noopener">Abrir el chat de nuevo</a>
+        <button type="button" id="pedido-enviado" class="boton boton-linea boton-ancho">Ya envié el mensaje</button>
       </div>
     </div>
-  </div>
+  </dialog>
 
-  <script src="js/productos.js"></script>
-  <script src="js/storage.js"></script>
-  <script src="js/app.js"></script>
+  <p class="oculto-visual" id="anuncio" aria-live="polite"></p>
+
+  <script defer src="js/productos.js?v=20261230"></script>
+  <script defer src="js/storage.js?v=20261230"></script>
+  <script defer src="js/carta.js?v=20261230"></script>
 </body>
 </html>
