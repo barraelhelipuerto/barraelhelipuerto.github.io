@@ -189,7 +189,7 @@
       "*Datos del cliente:*",
       `- Nombre: ${valor("input-nombre")}`,
       `- Teléfono: ${valor("input-telefono")}`,
-      `- Mesa / Retiro: ${valor("input-mesa")}`,
+      "- Retiro: en la barra",
       "",
       "*Pedido:*",
       ...renglones,
